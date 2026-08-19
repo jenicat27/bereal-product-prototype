@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Real Quest — BeReal Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="High-fidelity interactive prototype of Real Quest, a weekly Real Guess feature built inside BeReal's existing app UI." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="stage-eyebrow"><span class="dot"></span> Real Quest · Interactive prototype</div>
+  <h1 class="stage-title">A weekly real guess for real connections</h1>
+  <p class="stage-sub">Tap through the full loop — pick a group, submit a real guess about a friend, wait for Sunday, and see the reveal. Built inside BeReal's existing UI, not a redesign of it.</p>
+
+  <div class="phone-scale-wrap" id="scaleWrap">
+    <div class="phone-frame">
+      <div class="phone-screen" id="phoneScreen">
+
+        <div class="island"></div>
+
+        <!-- ============ HOME ============ -->
+        <div class="screen active" data-screen="home">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="icons">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><rect x="0" y="7" width="3" height="5" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 10.5C8.6 10.5 9.1 10 9.1 9.4C9.1 8.8 8.6 8.3 8 8.3C7.4 8.3 6.9 8.8 6.9 9.4C6.9 10 7.4 10.5 8 10.5Z" fill="#fff"/><path d="M8 6.8C9.3 6.8 10.5 7.3 11.4 8.1L12.6 6.7C11.4 5.6 9.8 5 8 5C6.2 5 4.6 5.6 3.4 6.7L4.6 8.1C5.5 7.3 6.7 6.8 8 6.8Z" fill="#fff"/><path d="M8 2.5C10.5 2.5 12.8 3.5 14.5 5.1L15.7 3.7C13.6 1.8 10.9 0.7 8 0.7C5.1 0.7 2.4 1.8 0.3 3.7L1.5 5.1C3.2 3.5 5.5 2.5 8 2.5Z" fill="#fff"/></svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="1.5" fill="#fff"/><rect x="22.5" y="4" width="1.6" height="4" rx="0.8" fill="#fff" opacity=".5"/></svg>
+            </span>
+          </div>
+
+          <div class="topheader">
+            <div class="wordmark">BeReal.</div>
+            <div class="header-icons">
+              <button class="icon-btn" onclick="toast('Direct messages aren’t part of this prototype.')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 11L21 3L13 21L11 13L3 11Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="icon-btn" id="bellBtn" onclick="onBellTap()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 10a6 6 0 0112 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 19a2.5 2.5 0 005 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span class="ping" id="bellPing" style="display:none;"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tabs">
+            <div class="tab-item active">My Friends</div>
+            <div class="tab-item" onclick="toast('Friends of Friends isn’t part of this prototype.')">Friends of Friends</div>
+          </div>
+
+          <div class="screen-body">
+            <div class="feed" id="feedList">
+              <!-- rq card injected here -->
+              <div class="feed-card photo-beach">
+                <div class="scrim"></div>
+                <h3>Hey Jenica</h3>
+                <p>Are you ready? It's time to BeReal. Save this moment and share it with your friends.</p>
+                <button class="btn btn-primary" onclick="toast('Camera capture isn’t part of this prototype.')">Post your first BeReal.</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab active" onclick="goHome()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 11L12 4L20 11V20H14V14H10V20H4V11Z" fill="currentColor"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="tab" onclick="toast('Friends list isn’t part of this prototype.')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="9" r="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 19c.6-3 2.8-5 6-5s5.4 2 6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 14.3c2.6.2 4.6 2 5 4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Friends</span>
+            </div>
+            <div class="tab-camera" onclick="toast('Camera capture isn’t part of this prototype.')">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="3" stroke="#000" stroke-width="1.8"/><circle cx="12" cy="13.5" r="3.6" stroke="#000" stroke-width="1.8"/><path d="M9 7L10.2 4.5H13.8L15 7" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="tab" onclick="toast('Memories isn’t part of this prototype.')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>Memories</span>
+            </div>
+            <div class="tab" onclick="openSheet('settings')">
+              <span class="avatar avatar-28" style="background:linear-gradient(135deg,#a06bf5,#6b3fd6);">J</span>
+              <span>Profile</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ GROUPS ============ -->
+        <div class="screen" data-screen="groups">
+          <div class="statusbar"><span>9:41</span><span class="icons"></span></div>
+          <div class="navheader">
+            <div class="back" onclick="goHome()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="title-wrap"><span class="title">Real Quest</span><span class="beta-pill">BETA</span></div>
+          </div>
+
+          <div class="screen-body">
+            <div class="compose-body">
+              <div class="compose-heading">
+                <h1>Your Real Quest Groups</h1>
+                <p>Choose a group to make a Real Guess.</p>
+              </div>
+
+              <div class="groups-list" id="groupsList"></div>
+
+              <div class="group-create-row" onclick="toast('Creating groups isn’t part of this prototype.')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                Create a new group
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ COMPOSE ============ -->
+        <div class="screen" data-screen="compose">
+          <div class="statusbar"><span>9:41</span><span class="icons"></span></div>
+          <div class="navheader">
+            <div class="back" onclick="popScreen()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="title-wrap"><span class="title">Real Quest</span><span class="beta-pill">BETA</span></div>
+          </div>
+
+          <div class="screen-body">
+            <div class="compose-body">
+              <div class="compose-heading">
+                <h1>Make a real guess of what your friends are going to do during the week!</h1>
+              </div>
+
+              <div class="compose-card">
+                <div>
+                  <div class="field-label" style="margin-bottom:9px;">Send to</div>
+                  <div class="friend-select" id="friendSelect" onclick="toggleFriendDropdown()">
+                    <span class="avatar avatar-36" id="friendAvatar"></span>
+                    <span class="name" id="friendName"></span>
+                    <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="friend-dropdown" id="friendDropdown"></div>
+                </div>
+
+                <div class="prompt-textarea-wrap">
+                  <textarea class="prompt-textarea" id="promptInput" maxlength="80" placeholder="Write your real guess…" oninput="onPromptInput()"></textarea>
+                  <span class="char-count" id="charCount">0/80</span>
+                </div>
+                <div class="field-error" id="promptError">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto;margin-top:1px;"><circle cx="12" cy="12" r="9" stroke="#FF453A" stroke-width="1.8"/><path d="M12 8V13" stroke="#FF453A" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="#FF453A"/></svg>
+                  <span>Write a guess first — even a few words works.</span>
+                </div>
+              </div>
+
+              <div class="secret-note">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 018 0v4" stroke="currentColor" stroke-width="1.8"/></svg>
+                Let's see if you predicted the future right this Sunday. 👀
+              </div>
+
+              <button class="btn btn-primary" id="sendSecretlyBtn" onclick="attemptSend()">Submit Real Guess</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ SENT ============ -->
+        <div class="screen" data-screen="sent">
+          <div class="statusbar"><span>9:41</span><span class="icons"></span></div>
+          <div class="navheader">
+            <div style="width:38px;"></div>
+            <div class="title-wrap"><span class="title">Real Quest</span><span class="beta-pill">BETA</span></div>
+          </div>
+          <div class="sent-body">
+            <div class="sent-check">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M5 13L10 18L19 7" stroke="#241a02" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h1>Guess locked in!</h1>
+            <p class="sub" id="sentSub">Maya won't know what you guessed until Sunday.</p>
+
+            <div class="reveal-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="3" stroke="#fff" stroke-width="1.7"/><path d="M3.5 9.5H20.5" stroke="#fff" stroke-width="1.7"/><path d="M8 3V6.5M16 3V6.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <b>Reveals this Sunday</b>
+            </div>
+            <p class="fineprint">No pressure — just wait for the moment.</p>
+
+            <div class="sent-actions">
+              <button class="btn btn-primary" onclick="goHome()">Back to BeReal</button>
+              <button class="btn btn-ghost-text" onclick="goHome()">View Real Quest</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ REVEAL ============ -->
+        <div class="screen" data-screen="reveal">
+          <div class="statusbar"><span>9:41</span><span class="icons"></span></div>
+          <div class="navheader">
+            <div class="back" onclick="goHome()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="title-wrap"><span class="title">Real Quest</span></div>
+            <div class="side-action">
+              <button class="icon-btn" style="width:34px;height:34px;" onclick="openSheet('settings')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="#fff"/><circle cx="12" cy="12" r="1.7" fill="#fff"/><circle cx="19" cy="12" r="1.7" fill="#fff"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <div class="reveal-body">
+              <div class="reveal-banner">🔔 Your Real Quest is ready 👀</div>
+              <div class="reveal-heading">
+                <h1>Reveal time.</h1>
+                <p id="revealSub">See if your guess about Maya was right this week.</p>
+              </div>
+
+              <div class="quest-card">
+                <div class="quest-card-head">
+                  <span class="avatar avatar-36" id="revealAvatar"></span>
+                  <div>
+                    <b id="revealName">Your guess about Maya:</b>
+                    <div class="quote" id="revealQuote">"Go to the beach"</div>
+                  </div>
+                </div>
+                <div class="quest-photo photo-palms">
+                  <span class="avatar inset-selfie" style="background:linear-gradient(160deg,#ffcf8a,#ff8a5c);"></span>
+                  <div class="reacted-pill">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="#ff5f7a"><path d="M12 21s-7.5-4.9-10-9.3C.4 8 2 4.5 5.6 4.5c2 0 3.5 1.1 4.4 2.6.9-1.5 2.4-2.6 4.4-2.6C18 4.5 19.6 8 22 11.7 19.5 16.1 12 21 12 21z"/></svg>
+                    5 friends reacted
+                  </div>
+                </div>
+                <div class="realmoji-row">
+                  <span class="realmoji-hint" id="realmojiHint">React with a RealMoji</span>
+                </div>
+                <div class="realmoji-row" style="padding-top:0;">
+                  <button class="realmoji-btn" onclick="pickRealmoji(this,'😍')">😍</button>
+                  <button class="realmoji-btn" onclick="pickRealmoji(this,'😂')">😂</button>
+                  <button class="realmoji-btn" onclick="pickRealmoji(this,'😮')">😮</button>
+                  <button class="realmoji-btn" onclick="pickRealmoji(this,'🥲')">🥲</button>
+                  <button class="realmoji-btn" onclick="pickRealmoji(this,'🔥')">🔥</button>
+                </div>
+                <div class="quest-card-actions">
+                  <button class="btn btn-outline" onclick="openChat()">Talk About It</button>
+                </div>
+              </div>
+
+              <div class="next-week-card">
+                <div class="icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 8.5L21 9.3L16 13.8L17.5 20.5L12 17L6.5 20.5L8 13.8L3 9.3L9.5 8.5L12 2Z" fill="#241a02"/></svg>
+                </div>
+                <b>Ready for another week?</b>
+                <span>Start the next Real Quest and keep it going.</span>
+                <button class="btn btn-outline" onclick="pushScreen('recap')">View Recap</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab" onclick="goHome()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 11L12 4L20 11V20H14V14H10V20H4V11Z" fill="currentColor"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="tab" onclick="toast('Friends list isn’t part of this prototype.')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="9" r="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 19c.6-3 2.8-5 6-5s5.4 2 6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 14.3c2.6.2 4.6 2 5 4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Friends</span>
+            </div>
+            <div class="tab-camera" onclick="toast('Camera capture isn’t part of this prototype.')">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="3" stroke="#000" stroke-width="1.8"/><circle cx="12" cy="13.5" r="3.6" stroke="#000" stroke-width="1.8"/><path d="M9 7L10.2 4.5H13.8L15 7" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="tab" onclick="toast('Memories isn’t part of this prototype.')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>Memories</span>
+            </div>
+            <div class="tab active" onclick="openSheet('settings')">
+              <span class="avatar avatar-28" style="background:linear-gradient(135deg,#a06bf5,#6b3fd6);">J</span>
+              <span>Profile</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ RECAP ============ -->
+        <div class="screen" data-screen="recap">
+          <div class="statusbar"><span>9:41</span><span class="icons"></span></div>
+          <div class="navheader">
+            <div class="back" onclick="popScreen()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="title-wrap"><span class="title">Real Quest</span></div>
+          </div>
+
+          <div class="screen-body">
+            <div class="recap-body">
+              <div class="reveal-banner">✨ This week's recap</div>
+              <div class="recap-heading"><h1>Here's how your guesses turned out</h1></div>
+
+              <div id="recapList"></div>
+
+              <div class="week-complete-card">
+                <b>✨ Week complete!</b>
+                <span>See you next Sunday.</span>
+                <button class="btn btn-primary" onclick="startNextWeek()">Start Next Week's Quest</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabbar">
+            <div class="tab" onclick="goHome()">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 11L12 4L20 11V20H14V14H10V20H4V11Z" fill="currentColor"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="tab" onclick="toast('Friends list isn’t part of this prototype.')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="9" r="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 19c.6-3 2.8-5 6-5s5.4 2 6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 14.3c2.6.2 4.6 2 5 4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Friends</span>
+            </div>
+            <div class="tab-camera" onclick="toast('Camera capture isn’t part of this prototype.')">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="3" stroke="#000" stroke-width="1.8"/><circle cx="12" cy="13.5" r="3.6" stroke="#000" stroke-width="1.8"/><path d="M9 7L10.2 4.5H13.8L15 7" stroke="#000" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="tab" onclick="toast('Memories isn’t part of this prototype.')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span>Memories</span>
+            </div>
+            <div class="tab" onclick="openSheet('settings')">
+              <span class="avatar avatar-28" style="background:linear-gradient(135deg,#a06bf5,#6b3fd6);">J</span>
+              <span>Profile</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+
+        <!-- ============ OVERLAY + SHEETS ============ -->
+        <div class="overlay" id="overlay" onclick="closeAllSheets()"></div>
+
+        <div class="sheet" id="sheetSettings">
+          <div class="sheet-grip"></div>
+          <div class="sheet-head"><h3>Settings</h3><div class="sheet-close" onclick="closeAllSheets()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div></div>
+          <div class="sheet-body">
+            <div class="settings-row">
+              <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 10a6 6 0 0112 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <div class="txt"><b>Quest reminders</b><span>Get notified when it's time to reveal.</span></div>
+              <div class="switch on" id="remindersSwitch" onclick="toggleReminders()"><div class="knob"></div></div>
+            </div>
+            <div class="settings-row clickable" onclick="toast('Manage friends isn’t part of this prototype.')">
+              <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="8" r="2.6" stroke="#fff" stroke-width="1.6"/><circle cx="15.5" cy="9" r="2.1" stroke="#fff" stroke-width="1.6"/><path d="M3.5 18c.5-2.6 2.4-4.3 5-4.3s4.6 1.7 5.1 4.3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+              <div class="txt"><b>Manage friends</b></div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 6L15 12L9 18" stroke="var(--app-text-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="settings-row clickable" onclick="toggleHowItWorks()">
+              <div class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.6"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.3 1.1-1.3 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.3" r="0.9" fill="#fff"/></svg></div>
+              <div class="txt"><b>How it works</b></div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" id="howChevron" style="transition:transform .2s ease;"><path d="M9 6L15 12L9 18" stroke="var(--app-text-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="howitworks-accordion" id="howAccordion">
+              <div class="inner">
+                <div class="rq-step"><div class="bubble"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="3" stroke="#fff" stroke-width="1.6"/></svg></div><div><b>Make a real guess about a friend.</b><span>Predict something they'll actually do this week.</span></div></div>
+                <div class="rq-step"><div class="bubble"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M8 11V7a4 4 0 018 0v4" stroke="#fff" stroke-width="1.6"/></svg></div><div><b>They won't see it until Sunday.</b><span>No pressure — the week unfolds naturally.</span></div></div>
+                <div class="rq-step"><div class="bubble"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="8" r="2.6" stroke="#fff" stroke-width="1.6"/><circle cx="15.5" cy="9" r="2.1" stroke="#fff" stroke-width="1.6"/></svg></div><div><b>Reveal and match together.</b><span>Compare guesses, react, and talk about it.</span></div></div>
+              </div>
+            </div>
+            <div class="settings-row clickable" onclick="toggleLeavePanel()" style="border-bottom:none;">
+              <div class="ic" style="background:rgba(255,69,58,.12);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M15 4H8a2 2 0 00-2 2v12a2 2 0 002 2h7" stroke="#FF453A" stroke-width="1.7" stroke-linecap="round"/><path d="M11 12H21M21 12L17.5 8.5M21 12L17.5 15.5" stroke="#FF453A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="txt"><b style="color:#FF453A;">Leave Real Quest</b></div>
+            </div>
+            <div class="leave-panel" id="leavePanel">
+              <h4>Leave Real Quest?</h4>
+              <p>You'll return to the standard BeReal experience. You can always join again.</p>
+              <div class="row">
+                <button class="btn btn-outline btn-sm" style="flex:1;" onclick="toggleLeavePanel()">Cancel</button>
+                <button class="btn btn-danger btn-sm" style="flex:1;" onclick="leaveRealQuest()">Leave</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet" id="sheetChat" style="max-height:70%;">
+          <div class="sheet-grip"></div>
+          <div class="sheet-head"><h3 id="chatTitle">Talk about it</h3><div class="sheet-close" onclick="closeAllSheets()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div></div>
+          <div class="sheet-body">
+            <div class="chat-thread" id="chatThread"></div>
+          </div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="chatInput" placeholder="Send a message…" onkeydown="if(event.key==='Enter')sendChat();" />
+            <button class="chat-send" onclick="sendChat()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3 11L21 3L13 21L11 13L3 11Z" fill="#000"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="sheet" id="sheetQuestDetail">
+          <div class="sheet-grip"></div>
+          <div class="sheet-head"><h3 id="qdTitle">Quest</h3><div class="sheet-close" onclick="closeAllSheets()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div></div>
+          <div class="sheet-body">
+            <div class="quote" id="qdQuote" style="font-size:14px;margin-bottom:12px;color:var(--app-text-dim);"></div>
+            <div class="qd-photo" id="qdPhoto">
+              <span class="avatar inset-selfie" id="qdSelfie"></span>
+            </div>
+            <div class="realmoji-row" style="padding:0 0 6px;">
+              <button class="realmoji-btn" onclick="pickRealmoji(this)">😍</button>
+              <button class="realmoji-btn" onclick="pickRealmoji(this)">😂</button>
+              <button class="realmoji-btn" onclick="pickRealmoji(this)">😮</button>
+              <button class="realmoji-btn" onclick="pickRealmoji(this)">🥲</button>
+              <button class="realmoji-btn" onclick="pickRealmoji(this)">🔥</button>
+            </div>
+            <button class="btn btn-outline" onclick="openChat()" style="margin-top:10px;">Talk About It</button>
+          </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="credit">Prototype for usability testing — visual language matched to BeReal's existing app; interaction flow follows the Real&nbsp;Quest concept prototype.</p>
+</div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
